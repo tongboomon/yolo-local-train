@@ -1,0 +1,25 @@
+# YOLO11 로컬 학습 기본 설정 (노트북 CPU 기준)
+# 집에서 GPU PC로 돌릴 때는 imgsz: 512~640, batch: 16, epochs: 50~100으로 올려보세요.
+
+data: data/data.yaml
+model: weights/yolo11n.pt
+
+# 학습 하이퍼파라미터
+epochs: 20
+imgsz: 320
+batch: 8
+patience: 10
+fraction: 1.0
+
+# 실행 환경
+device: auto      # auto(CUDA 있으면 0, 없으면 cpu) | cpu | 0
+workers: 0        # Windows 멀티프로세싱 오류 방지
+threads: 0        # CPU 전용: 0이면 자동 (전체 코어 - 2, 노트북 반응성 유지)
+cache: false      # RAM 부족 방지
+
+# 결과 저장 위치
+project: runs/detect
+name: yolo11n_ship_cpu
+
+# 추론 기본 임계값
+conf: 0.25

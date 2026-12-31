@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[oc]
+*.egg-info/
+build/
+dist/
+
+# Virtual environment
+.venv/
+
+# YOLO outputs & caches
+runs/*
+!runs/detect/
+runs/detect/*
+!runs/detect/ship_e8/
+*.cache
+*.onnx
+*.zip
+*.tar
+*.tar.gz
+.runtime_data.yaml
+
+# Keep weights/ excluded if large; remove line below if you want to commit .pt files
+weights/*.pt
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+.env
